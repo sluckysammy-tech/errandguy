@@ -1,0 +1,3486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Errand Guy — Your Go-To Delivery &amp; Errand Service</title>
+  <meta name="description" content="Stay home. We run your errands in Ejigbo, Oshodi-Isolo and Alimosho, Lagos. See your distance, delivery fee and time first, then send your order on WhatsApp.">
+  <meta name="theme-color" content="#0B1F4B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Errand Guy">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="548237.jpg">
+  <link rel="icon" type="image/jpeg" href="548237.jpg">
+
+  <!-- Google Font: Poppins (weights 400, 500, 600, 700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet 1.9.4 CSS (Free OpenStreetMap library, no API key required) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <style>
+    /* =====================================================================
+       DESIGN SYSTEM — SOLID FLAT COLORS ONLY (NO GRADIENTS, NO BLUR SHADOWS)
+       ===================================================================== */
+    :root {
+      --white: #FFFFFF;
+      --offwhite: #F6F7FB;
+      --cream: #F8F7F2;
+      --navy: #0B1F4B;
+      --blue: #1F4FD8;
+      --orange: #F57C1F;
+      --text: #333333;
+      --muted: #6B7280;
+      --border: #D9DCE6;
+      --error: #C81E1E;
+      --error-bg: #FEF2F2;
+      --max-w: 1140px;
+      --radius: 12px;
+      --radius-lg: 20px;
+      --pill: 999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      background-color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-alt {
+      background-color: var(--offwhite);
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Two-Tone Bold Headlines (Navy + Royal Blue) */
+    h1, h2, h3, h4 {
+      margin: 0 0 12px 0;
+      color: var(--navy);
+      line-height: 1.18;
+      font-weight: 700;
+    }
+
+    .hero-title {
+      font-size: 34px;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 30px;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+
+    .accent-blue {
+      color: var(--blue);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0 0 28px 0;
+      max-width: 620px;
+    }
+
+    .text-center .subtitle {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Pill-Shaped Solid Flat Buttons (>= 48px tall) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 26px;
+      border-radius: var(--pill);
+      border: 2px solid transparent;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      opacity: 0.92;
+    }
+
+    .btn:active {
+      opacity: 0.84;
+    }
+
+    .btn-orange {
+      background-color: var(--orange);
+      color: var(--white);
+    }
+
+    .btn-blue {
+      background-color: var(--blue);
+      color: var(--white);
+    }
+
+    .btn-navy {
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-white {
+      background-color: var(--white);
+      color: var(--navy);
+    }
+
+    .btn-outline {
+      background-color: var(--white);
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .btn-sm {
+      min-height: 42px;
+      padding: 9px 18px;
+      font-size: 14px;
+    }
+
+    /* =====================================================================
+       0. DISMISSIBLE PWA INSTALL APP BAR
+       ===================================================================== */
+    .install-bar {
+      background-color: var(--navy);
+      color: var(--white);
+      padding: 10px 0;
+      font-size: 14px;
+      border-bottom: 1px solid #1C356E;
+    }
+
+    .install-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .install-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .install-close {
+      background: transparent;
+      border: 1px solid var(--white);
+      color: var(--white);
+      border-radius: var(--pill);
+      width: 34px;
+      height: 34px;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =====================================================================
+       1. STICKY HEADER
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      height: 58px;
+      width: auto;
+      mix-blend-mode: multiply;
+    }
+
+    .brand-fallback {
+      display: none;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .brand-fallback .errand-word { color: var(--navy); }
+    .brand-fallback .guy-word { color: var(--orange); }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-desktop a {
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .nav-desktop a:hover {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .nav-mobile {
+      display: none;
+      background-color: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 8px 20px 18px;
+    }
+
+    .nav-mobile.open {
+      display: block;
+    }
+
+    .nav-mobile a {
+      display: block;
+      padding: 13px 0;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 16px;
+      border-bottom: 1px solid var(--offwhite);
+    }
+
+    /* =====================================================================
+       2. HERO SECTION
+       ===================================================================== */
+    .hero {
+      padding: 48px 0 56px;
+      background-color: var(--white);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-search-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+      max-width: 520px;
+    }
+
+    .hero-search-input {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--pill);
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text);
+      background-color: var(--white);
+    }
+
+    .hero-whatsapp-link {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    /* Large solid royal blue panel with angled cut top-right corner */
+    .hero-visual {
+      position: relative;
+      background-color: var(--blue);
+      border-radius: var(--radius-lg);
+      clip-path: polygon(0 0, calc(100% - 52px) 0, 100% 52px, 100% 100%, 0 100%);
+      padding: 44px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 310px;
+      overflow: hidden;
+    }
+
+    .hero-logo-badge {
+      background-color: var(--cream);
+      border-radius: 50%;
+      width: 230px;
+      height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      position: relative;
+      z-index: 2;
+      border: 4px solid var(--white);
+      text-align: center;
+    }
+
+    .hero-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .hero-shape-1 {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--orange);
+      top: 24px;
+      left: 24px;
+    }
+
+    .hero-shape-2 {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: var(--white);
+      bottom: 28px;
+      right: 32px;
+    }
+
+    .hero-shape-3 {
+      position: absolute;
+      bottom: 24px;
+      left: 26px;
+      color: var(--white);
+    }
+
+    /* =====================================================================
+       3. PLACES WE SHOP FOR YOU STRIP
+       ===================================================================== */
+    .places-strip {
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background-color: var(--white);
+    }
+
+    .places-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .places-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--pill);
+      background-color: var(--white);
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* =====================================================================
+       4. HOW IT WORKS (4-STEP TIMELINE)
+       ===================================================================== */
+    .timeline-steps {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-top: 36px;
+    }
+
+    .timeline-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      position: relative;
+    }
+
+    .timeline-step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 21px;
+      top: 44px;
+      bottom: -28px;
+      width: 2px;
+      background-color: var(--border);
+    }
+
+    .step-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--blue);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .step-content h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .step-content p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* =====================================================================
+       5. SIMPLE PRICES (SOLID CARDS)
+       ===================================================================== */
+    .price-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .price-card {
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      border: 2px solid var(--navy);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .price-card.card-blue {
+      background-color: var(--blue);
+      border-color: var(--blue);
+      color: var(--white);
+    }
+
+    .price-card.card-white {
+      background-color: var(--white);
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .price-card.card-navy {
+      background-color: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+
+    .price-card h3 {
+      color: inherit;
+      font-size: 20px;
+      margin: 4px 0 0;
+    }
+
+    .price-big {
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .price-rate {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .price-desc {
+      margin: 4px 0 0;
+      font-size: 14px;
+      opacity: 0.92;
+    }
+
+    .card-white .price-desc {
+      color: var(--muted);
+      opacity: 1;
+    }
+
+    .price-note {
+      margin-top: 24px;
+      padding: 18px 20px;
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    /* =====================================================================
+       6. PLACE YOUR ERRAND (TRACKING-STYLE PANEL)
+       ===================================================================== */
+    .order-panel {
+      max-width: 860px;
+      margin: 0 auto;
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 18px;
+    }
+
+    /* Live Summary Box: Left big bold stats, Right vertical timeline */
+    .live-summary-box {
+      background-color: var(--offwhite);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .summary-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-stat-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .summary-stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .summary-stat-value.is-blue {
+      color: var(--blue);
+      font-size: 32px;
+    }
+
+    .status-timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .status-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      position: relative;
+    }
+
+    .status-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 24px;
+      bottom: -14px;
+      width: 2px;
+      background-color: var(--border);
+    }
+
+    .status-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background-color: var(--white);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 700;
+      position: relative;
+      z-index: 2;
+    }
+
+    .status-item.done .status-dot {
+      background-color: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .status-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .status-detail {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Form Steps */
+    .form-step {
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .form-step-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .step-badge {
+      background-color: var(--navy);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--pill);
+      flex-shrink: 0;
+    }
+
+    .form-step-header h3 {
+      margin: 0;
+      font-size: 19px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .field input[type="text"],
+    .field input[type="tel"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--text);
+      background-color: var(--white);
+    }
+
+    .field textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .field input:disabled {
+      background-color: var(--offwhite);
+      color: var(--muted);
+    }
+
+    .field-hint {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .field-error {
+      font-size: 13px;
+      color: var(--error);
+      font-weight: 500;
+      display: none;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .text-action-btn {
+      background: none;
+      border: none;
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .alert-box {
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      background-color: var(--offwhite);
+      color: var(--navy);
+    }
+
+    .alert-box.is-error {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .alert-box.is-info {
+      background-color: var(--offwhite);
+      border-color: var(--blue);
+      color: var(--navy);
+    }
+
+    /* Map & Store Search */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mode-btn {
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background-color: var(--white);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      border-color: var(--blue);
+      background-color: var(--offwhite);
+    }
+
+    .search-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .search-bar-row input {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 16px;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .quick-chip-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--blue);
+      border-radius: var(--pill);
+      background-color: var(--white);
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .suggestions-list {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background-color: var(--white);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .suggestion-item {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--white);
+      font-family: inherit;
+      cursor: pointer;
+      display: block;
+    }
+
+    .suggestion-item:last-child {
+      border-bottom: none;
+    }
+
+    .suggestion-item:hover {
+      background-color: var(--offwhite);
+    }
+
+    .suggestion-name {
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 14px;
+    }
+
+    .suggestion-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .map-wrapper {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-top: 12px;
+      background-color: var(--offwhite);
+    }
+
+    #errand-map {
+      width: 100%;
+      height: 380px;
+      z-index: 1;
+    }
+
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pin-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* Transport Cards */
+    .transport-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .transport-option {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background-color: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .transport-option.selected {
+      border-color: var(--blue);
+      background-color: var(--offwhite);
+    }
+
+    .transport-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .transport-eta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .transport-price {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--blue);
+      text-align: right;
+    }
+
+    .transport-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .transport-option.selected .transport-check {
+      background-color: var(--blue);
+      border-color: var(--blue);
+    }
+
+    /* Gate Photo Canvas */
+    .canvas-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background-color: var(--offwhite);
+      margin-top: 12px;
+    }
+
+    #gate-canvas {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--white);
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+
+    .canvas-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* What to Buy: 3 Big Options */
+    .buy-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .buy-option-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background-color: var(--white);
+    }
+
+    .buy-option-card.active {
+      border-color: var(--blue);
+    }
+
+    .buy-option-card h4 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .buy-option-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    /* Payment Radio Stack */
+    .radio-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .radio-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    .radio-card input {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--blue);
+    }
+
+    /* Submit Row (Orange Send + Navy Clear) */
+    .submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    /* Confirmation & Live Countdown */
+    .confirm-box {
+      margin-top: 24px;
+      padding: 24px;
+      border: 2px solid var(--blue);
+      border-radius: var(--radius-lg);
+      background-color: var(--white);
+      text-align: center;
+    }
+
+    .countdown-block {
+      background-color: var(--blue);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 18px;
+      margin: 18px auto;
+      max-width: 340px;
+    }
+
+    .countdown-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .countdown-time {
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 6px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =====================================================================
+       7. TWO BIG SOLID PANELS (QUICK HELP)
+       ===================================================================== */
+    .split-panels {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .solid-panel {
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .solid-panel.panel-navy {
+      background-color: var(--navy);
+    }
+
+    .solid-panel.panel-orange {
+      background-color: var(--orange);
+    }
+
+    .solid-panel h3 {
+      color: var(--white);
+      font-size: 26px;
+      margin: 0;
+    }
+
+    .solid-panel p {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .panel-icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      border: 2px solid var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =====================================================================
+       8. WHERE WE DELIVER
+       ===================================================================== */
+    .areas-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .area-chip-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      background-color: var(--white);
+    }
+
+    .area-chip-card h3 {
+      font-size: 19px;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .area-chip-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* =====================================================================
+       9. ABOUT US (PORTRAIT WITH FLAT ROYAL BLUE OFFSET BLOCK)
+       ===================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .portrait-wrap {
+      position: relative;
+      max-width: 340px;
+      width: 100%;
+      margin: 0 auto;
+      padding-right: 16px;
+      padding-bottom: 16px;
+    }
+
+    .portrait-offset-bg {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 0;
+      bottom: 0;
+      background-color: var(--blue);
+      border-radius: var(--radius-lg);
+      z-index: 1;
+    }
+
+    .portrait-frame {
+      position: relative;
+      z-index: 2;
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--navy);
+      overflow: hidden;
+      background-color: var(--white);
+      aspect-ratio: 4 / 5;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 40%;
+    }
+
+    .portrait-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--offwhite);
+    }
+
+    .portrait-fallback-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background-color: var(--navy);
+      color: var(--white);
+      font-size: 36px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .about-role {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--blue);
+      margin-bottom: 16px;
+    }
+
+    /* =====================================================================
+       10. SUPPORT & 11. CONTACT
+       ===================================================================== */
+    .support-box {
+      max-width: 720px;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      text-align: center;
+      background-color: var(--white);
+    }
+
+    .contact-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* =====================================================================
+       12. FOOTER
+       ===================================================================== */
+    .site-footer {
+      background-color: var(--navy);
+      color: var(--white);
+      padding: 56px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #1E3566;
+    }
+
+    .footer-logo-card {
+      display: inline-block;
+      background-color: var(--cream);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .footer-logo-card img {
+      height: 62px;
+      width: auto;
+    }
+
+    .footer-title {
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-links a {
+      color: #D1D8E8;
+      font-size: 14px;
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      color: #B8C4DF;
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS (TABLET & DESKTOP)
+       ===================================================================== */
+    @media (min-width: 768px) {
+      .section {
+        padding: 80px 0;
+      }
+
+      .hero-title {
+        font-size: 48px;
+      }
+
+      .section-title {
+        font-size: 36px;
+      }
+
+      .hero-search-form {
+        flex-direction: row;
+      }
+
+      .hero-search-input {
+        flex: 1;
+      }
+
+      .places-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .price-grid,
+      .areas-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .split-panels,
+      .mode-switch,
+      .form-grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .live-summary-box {
+        grid-template-columns: 0.9fr 1.1fr;
+        align-items: start;
+      }
+
+      .summary-left {
+        padding-bottom: 0;
+        padding-right: 22px;
+        border-bottom: none;
+        border-right: 1px solid var(--border);
+      }
+
+      .search-bar-row {
+        flex-direction: row;
+      }
+
+      .search-bar-row input {
+        flex: 1;
+      }
+
+      .transport-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .order-panel {
+        padding: 36px;
+      }
+
+      #errand-map {
+        height: 460px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .nav-desktop {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: none;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+      }
+
+      .hero-title {
+        font-size: 54px;
+      }
+
+      .hero-visual {
+        min-height: 390px;
+      }
+
+      .hero-logo-badge {
+        width: 260px;
+        height: 260px;
+      }
+
+      /* Horizontal 4-step timeline on desktop */
+      .timeline-steps {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+      }
+
+      .timeline-step {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .timeline-step:not(:last-child)::after {
+        left: 44px;
+        right: -24px;
+        top: 21px;
+        bottom: auto;
+        width: auto;
+        height: 2px;
+      }
+
+      .about-grid {
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================
+       0. DISMISSIBLE PWA INSTALL APP BAR
+       =================================================================== -->
+  <div id="install-bar" class="install-bar hidden" role="region" aria-label="Install Errand Guy App">
+    <div class="container install-bar-inner">
+      <div id="install-bar-text">Install Errand Guy on your home screen for quick errands.</div>
+      <div class="install-bar-actions">
+        <button type="button" id="install-app-btn" class="btn btn-orange btn-sm hidden">Install App</button>
+        <button type="button" id="install-close-btn" class="install-close" aria-label="Dismiss install banner">&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       1. STICKY HEADER
+       =================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-link" aria-label="Errand Guy Home">
+        <img src="548237.jpg" alt="Errand Guy Logo" class="brand-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+        <span class="brand-fallback"><span class="errand-word">ERRAND</span> <span class="guy-word">GUY</span></span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#prices">Prices</a>
+        <a href="#about">About Us</a>
+        <a href="#support">Support</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#order" class="btn btn-orange btn-sm">Order Now</a>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="nav-mobile" class="nav-mobile" aria-label="Mobile navigation">
+      <a href="#home">Home</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#prices">Prices</a>
+      <a href="#about">About Us</a>
+      <a href="#support">Support</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         2. HERO SECTION
+         =================================================================== -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">
+            Stay home.<br>
+            <span class="accent-blue">We run your errands.</span>
+          </h1>
+          <p class="subtitle">
+            Tell us what to buy. We pick it up from your local store, market or supermarket (like Reno) and bring it to your door in Ejigbo, Oshodi-Isolo and Alimosho for a cheap one-way fee.
+          </p>
+
+          <form id="hero-search-form" class="hero-search-form" novalidate>
+            <label for="hero-store-input" class="sr-only">Search a store</label>
+            <input type="text" id="hero-store-input" class="hero-search-input" placeholder="Search a store, e.g. Reno Supermarket">
+            <button type="submit" class="btn btn-orange">Start</button>
+          </form>
+
+          <a href="#" id="hero-wa-link" class="hero-whatsapp-link" target="_blank" rel="noopener">Prefer WhatsApp? Chat with us &rarr;</a>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <span class="hero-shape-1"></span>
+          <span class="hero-shape-2"></span>
+          <span class="hero-shape-3">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+          </span>
+          <div class="hero-logo-badge">
+            <img src="548237.jpg" alt="Errand Guy Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="brand-fallback" style="font-size:28px;"><span class="errand-word">ERRAND</span><br><span class="guy-word">GUY</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. PLACES WE SHOP FOR YOU STRIP
+         =================================================================== -->
+    <section class="places-strip" aria-label="Places we shop for you">
+      <div class="container places-inner">
+        <span class="places-label">Places we shop for you:</span>
+        <div class="chip-row">
+          <span class="chip">Supermarkets (like Reno)</span>
+          <span class="chip">Local markets</span>
+          <span class="chip">Provision stores</span>
+          <span class="chip">Pharmacies</span>
+          <span class="chip">Bakeries</span>
+          <span class="chip">Any nearby shop</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. HOW IT WORKS
+         =================================================================== -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title">How <span class="accent-blue">It Works</span></h2>
+          <p class="subtitle">Four simple steps from your phone to your doorstep.</p>
+        </div>
+
+        <div class="timeline-steps">
+          <div class="timeline-step">
+            <div class="step-circle">1</div>
+            <div class="step-content">
+              <h3>Share your location &amp; find the store</h3>
+              <p>Search for the shop, like Reno Supermarket, or pin it on the map.</p>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <div class="step-circle">2</div>
+            <div class="step-content">
+              <h3>See your price first</h3>
+              <p>The website shows the kilometers, delivery fee and delivery time before you send anything.</p>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <div class="step-circle">3</div>
+            <div class="step-content">
+              <h3>Send your order on WhatsApp</h3>
+              <p>Type your list, send a photo of it, or send a voice note.</p>
+            </div>
+          </div>
+          <div class="timeline-step">
+            <div class="step-circle">4</div>
+            <div class="step-content">
+              <h3>We buy and deliver</h3>
+              <p>We bring it to your gate. You pay at handoff.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. SIMPLE PRICES
+         =================================================================== -->
+    <section id="prices" class="section section-alt">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title">Simple <span class="accent-blue">Prices</span></h2>
+          <p class="subtitle">One-way only. No charge for going and coming back.</p>
+        </div>
+
+        <div class="price-grid">
+          <div class="price-card card-blue">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M13 7l-3 5 3 3-1 6"/><path d="M10 12l-3 3"/><path d="M13 7l4 3"/></svg>
+            <h3>Walking (On Foot)</h3>
+            <div class="price-big">&#8358;300</div>
+            <div class="price-rate">Base + &#8358;100 per km</div>
+            <p class="price-desc">For nearby neighborhood runs where walking is practical and cheap.</p>
+          </div>
+
+          <div class="price-card card-white">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/></svg>
+            <h3>Tricycle (Keke) &amp; Car</h3>
+            <div class="price-big">&#8358;500</div>
+            <div class="price-rate">Base + &#8358;150 per km</div>
+            <p class="price-desc">Balanced speed and carrying capacity for medium runs.</p>
+          </div>
+
+          <div class="price-card card-navy">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3"/><circle cx="18.5" cy="17.5" r="3"/><path d="M15 6h3l2 5"/><path d="M8.5 17.5h6l2-6.5H11l-2.5 6.5z"/></svg>
+            <h3>Dispatch Bike</h3>
+            <div class="price-big">&#8358;850</div>
+            <div class="price-rate">Base + &#8358;250 per km</div>
+            <p class="price-desc">The fastest express option for urgent orders or longer distances.</p>
+          </div>
+        </div>
+
+        <div class="price-note">
+          <strong>Good to know:</strong> The delivery fee is for delivery only. The cost of your items is separate. Example: Keke, 3 km = &#8358;500 + (3 &times; &#8358;150) = <strong>&#8358;950</strong>. If the real road distance turns out longer than what the website showed, Errand Guy will tell you on WhatsApp and the fee will go up.
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. PLACE YOUR ERRAND (MAIN ORDER PANEL)
+         =================================================================== -->
+    <section id="order" class="section section-alt" style="border-top: 1px solid var(--border);">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title"><span class="accent-blue">Place</span> Your Errand</h2>
+          <p class="subtitle">Find your store, see your price, then send your order on WhatsApp.</p>
+        </div>
+
+        <div class="order-panel">
+          <!-- LIVE SUMMARY BOX (LEFT: BIG NUMBERS, RIGHT: VERTICAL TIMELINE) -->
+          <div class="live-summary-box" aria-live="polite">
+            <div class="summary-left">
+              <div>
+                <div class="summary-stat-label">Delivery Fee</div>
+                <div id="sum-fee" class="summary-stat-value is-blue">&mdash;</div>
+              </div>
+              <div>
+                <div class="summary-stat-label">Distance (One-way)</div>
+                <div id="sum-distance" class="summary-stat-value">&mdash;</div>
+              </div>
+              <div>
+                <div class="summary-stat-label">Estimated Time</div>
+                <div id="sum-eta" class="summary-stat-value">&mdash;</div>
+              </div>
+            </div>
+
+            <ul class="status-timeline">
+              <li id="tl-location" class="status-item">
+                <span class="status-dot">&#10003;</span>
+                <div>
+                  <div class="status-title">Your location found</div>
+                  <div id="tl-location-detail" class="status-detail">Waiting for your location pin</div>
+                </div>
+              </li>
+              <li id="tl-store" class="status-item">
+                <span class="status-dot">&#10003;</span>
+                <div>
+                  <div class="status-title">Store selected</div>
+                  <div id="tl-store-detail" class="status-detail">Search a shop or type its address</div>
+                </div>
+              </li>
+              <li id="tl-distance" class="status-item">
+                <span class="status-dot">&#10003;</span>
+                <div>
+                  <div class="status-title">Distance calculated</div>
+                  <div id="tl-distance-detail" class="status-detail">Pin both spots to see kilometers</div>
+                </div>
+              </li>
+              <li id="tl-fee" class="status-item">
+                <span class="status-dot">&#10003;</span>
+                <div>
+                  <div class="status-title">Delivery fee ready</div>
+                  <div id="tl-fee-detail" class="status-detail">Choose Walking, Keke, Car or Bike</div>
+                </div>
+              </li>
+              <li id="tl-ready" class="status-item">
+                <span class="status-dot">&#10003;</span>
+                <div>
+                  <div class="status-title">Ready to send on WhatsApp</div>
+                  <div id="tl-ready-detail" class="status-detail">Complete your details and tap Send</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <form id="order-form" novalidate>
+            <!-- STEP 1: CUSTOMER DETAILS -->
+            <div class="form-step" style="border-top:none; padding-top:0;">
+              <div class="form-step-header">
+                <span class="step-badge">Step 1</span>
+                <h3>Your Details</h3>
+              </div>
+
+              <div class="form-grid form-grid-2">
+                <div class="field">
+                  <label for="cust-name">Full Name *</label>
+                  <input type="text" id="cust-name" autocomplete="name" placeholder="e.g. Chinedu Okafor" required>
+                  <span id="err-cust-name" class="field-error">Please enter your full name.</span>
+                </div>
+
+                <div class="field">
+                  <label for="cust-phone">Phone Number *</label>
+                  <input type="tel" id="cust-phone" inputmode="tel" autocomplete="tel" placeholder="e.g. 0803 123 4567" required>
+                  <span id="err-cust-phone" class="field-error">Enter a valid Nigerian phone number (e.g. 080..., 090..., or +234...).</span>
+                </div>
+              </div>
+
+              <div class="field" style="margin-top:14px;">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="same-wa-check" checked>
+                  <span>My WhatsApp number is the same as my phone number.</span>
+                </label>
+              </div>
+
+              <div class="field" style="margin-top:12px;">
+                <label for="cust-wa">WhatsApp Number *</label>
+                <input type="tel" id="cust-wa" inputmode="tel" placeholder="e.g. 0803 123 4567" disabled required>
+                <span id="err-cust-wa" class="field-error">Enter a valid Nigerian WhatsApp number.</span>
+              </div>
+
+              <div style="margin-top:8px;">
+                <button type="button" id="clear-saved-details" class="text-action-btn">Not you? Clear my details</button>
+              </div>
+            </div>
+
+            <!-- STEP 2: LOCATION, STORE & MAP -->
+            <div class="form-step" id="map-step">
+              <div class="form-step-header">
+                <span class="step-badge">Step 2</span>
+                <h3>Location, Store &amp; Map</h3>
+              </div>
+
+              <div class="mode-switch" role="group" aria-label="Choose how to find the store">
+                <button type="button" id="mode-pin-btn" class="mode-btn active">
+                  1. Search or pin the store on the map (see price now)
+                </button>
+                <button type="button" id="mode-manual-btn" class="mode-btn">
+                  2. I can't find my shop / I only know the address
+                </button>
+              </div>
+
+              <div id="location-msg" class="alert-box is-info hidden"></div>
+
+              <!-- Scenario 1 -->
+              <div id="scenario-1-box">
+                <div class="search-bar-row">
+                  <input type="text" id="store-search-input" placeholder="Search a store, e.g. Reno Supermarket" aria-label="Search a store">
+                  <button type="button" id="use-location-btn" class="btn btn-blue btn-sm">Use my current location</button>
+                </div>
+
+                <div class="quick-chips" id="quick-store-chips"></div>
+                <div id="search-status" class="field-hint" style="margin-bottom:8px;"></div>
+                <div id="search-suggestions" class="suggestions-list hidden"></div>
+              </div>
+
+              <!-- Scenario 2 -->
+              <div id="scenario-2-box" class="hidden">
+                <div class="alert-box is-info">
+                  Type the store name and address below. If you can still tap the map to drop a store pin, we will calculate your fee now. Otherwise, Errand Guy will calculate your distance and send you the total delivery fee on WhatsApp.
+                </div>
+                <div class="form-grid form-grid-2" style="margin-bottom:12px;">
+                  <div class="field">
+                    <label for="manual-store-name">Store Name *</label>
+                    <input type="text" id="manual-store-name" placeholder="e.g. Mama Put, Reno Supermarket">
+                  </div>
+                  <div class="field">
+                    <label for="manual-store-address">Store Address / Area *</label>
+                    <input type="text" id="manual-store-address" placeholder="e.g. Along Egbe Road, Ejigbo">
+                  </div>
+                </div>
+                <div style="margin-bottom:10px;">
+                  <button type="button" id="use-location-btn-2" class="btn btn-blue btn-sm">Share my location pin (optional, helps me calculate)</button>
+                </div>
+              </div>
+
+              <!-- Map Container -->
+              <div class="map-wrapper">
+                <div id="errand-map" aria-label="Interactive Lagos map"></div>
+              </div>
+              <div id="map-error-msg" class="alert-box is-error hidden"></div>
+
+              <div class="map-toolbar">
+                <div class="pin-legend">
+                  <span><span class="legend-dot" style="background-color:var(--blue);"></span>Your location (drag to adjust)</span>
+                  <span><span class="legend-dot" style="background-color:var(--orange);"></span>Store pin (tap map or drag)</span>
+                </div>
+                <button type="button" id="reset-pins-btn" class="btn btn-navy btn-sm">Reset pins</button>
+              </div>
+
+              <p id="pin-price-note" class="field-hint hidden" style="margin-top:10px;">
+                This price is based on your pins. If the real road distance is longer, Errand Guy will tell you on WhatsApp and the fee will go up.
+              </p>
+            </div>
+
+            <!-- STEP 3: TRANSPORT, PRICE & TIME -->
+            <div class="form-step">
+              <div class="form-step-header">
+                <span class="step-badge">Step 3</span>
+                <h3>Transport, Price &amp; Time</h3>
+              </div>
+
+              <div id="transport-scenario2-msg" class="alert-box is-info hidden">
+                Errand Guy will calculate your distance and send you the total delivery fee on WhatsApp. You can still pick your preferred transport below.
+              </div>
+
+              <div id="transport-wait-msg" class="field-hint">
+                Pin your location and the store on the map above to see exact prices and times for every transport option.
+              </div>
+
+              <div id="transport-grid" class="transport-grid"></div>
+
+              <p class="field-hint" style="margin-top:12px;">
+                Extra minutes may apply depending on the walking distance from our base and queues at the store.
+              </p>
+            </div>
+
+            <!-- STEP 4: DELIVERY ADDRESS DETAILS -->
+            <div class="form-step">
+              <div class="form-step-header">
+                <span class="step-badge">Step 4</span>
+                <h3>Delivery Address Details</h3>
+              </div>
+
+              <div class="form-grid form-grid-2">
+                <div class="field">
+                  <label for="addr-street">Street Address &amp; House Number *</label>
+                  <input type="text" id="addr-street" placeholder="e.g. 14 Adewale Street, Flat 2" required>
+                  <span id="err-addr-street" class="field-error">Please enter your street address.</span>
+                </div>
+
+                <div class="field">
+                  <label for="addr-landmark">Nearest Bus Stop or Landmark *</label>
+                  <input type="text" id="addr-landmark" placeholder="e.g. Jakande Gate, NNPC Bus Stop" required>
+                  <span id="err-addr-landmark" class="field-error">Please enter your nearest bus stop or landmark.</span>
+                </div>
+              </div>
+
+              <div class="form-grid form-grid-2" style="margin-top:14px;">
+                <div class="field">
+                  <label for="addr-area">Area *</label>
+                  <select id="addr-area">
+                    <option value="Ejigbo">Ejigbo</option>
+                    <option value="Oshodi-Isolo">Oshodi-Isolo</option>
+                    <option value="Alimosho">Alimosho</option>
+                    <option value="Other">Other (type it)</option>
+                  </select>
+                </div>
+
+                <div id="addr-area-other-wrap" class="field hidden">
+                  <label for="addr-area-other">Type Your Area *</label>
+                  <input type="text" id="addr-area-other" placeholder="e.g. Ikotun, Isolo">
+                  <span id="err-addr-area-other" class="field-error">Please type your area.</span>
+                </div>
+              </div>
+
+              <!-- Optional Gate Photo Canvas -->
+              <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
+                <label style="font-size:15px; font-weight:700; color:var(--navy); display:block; margin-bottom:4px;">
+                  Gate &amp; Front-Yard Photo (Optional)
+                </label>
+                <p class="field-hint" style="margin:0 0 10px;">
+                  This helps me find your house quickly. Skip it if it's dark or you can't take a clear picture.
+                </p>
+
+                <input type="file" id="gate-photo-input" accept="image/*" capture="environment" class="hidden">
+                <button type="button" id="gate-photo-trigger" class="btn btn-outline btn-sm">Take or Upload Gate Photo</button>
+
+                <div id="gate-canvas-box" class="canvas-box hidden">
+                  <p class="field-hint" style="margin:0 0 8px;">Draw a circle around your gate with your finger or mouse:</p>
+                  <canvas id="gate-canvas"></canvas>
+                  <div class="canvas-controls">
+                    <button type="button" id="canvas-undo-btn" class="btn btn-outline btn-sm">Undo</button>
+                    <button type="button" id="canvas-clear-btn" class="btn btn-navy btn-sm">Clear &amp; Redraw</button>
+                    <button type="button" id="canvas-remove-btn" class="btn btn-outline btn-sm" style="border-color:var(--error); color:var(--error);">Remove Photo</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 5: WHAT TO BUY -->
+            <div class="form-step">
+              <div class="form-step-header">
+                <span class="step-badge">Step 5</span>
+                <h3>What To Buy</h3>
+              </div>
+
+              <div class="buy-options">
+                <div class="buy-option-card active" id="buy-option-a">
+                  <h4>Option A: Type your shopping list</h4>
+                  <p>Best if you want to send everything cleanly in one message.</p>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="order-store-name">Store Name *</label>
+                      <input type="text" id="order-store-name" placeholder="e.g. Reno Supermarket, or any nearby shop or market">
+                      <span id="err-order-store-name" class="field-error">Please enter the store name.</span>
+                    </div>
+                    <div class="field">
+                      <label for="order-list">Your Shopping List *</label>
+                      <textarea id="order-list" placeholder="2 loaves of bread, 1 Peak milk, 6 eggs, 1 bag of rice..."></textarea>
+                      <span id="err-order-list" class="field-error">Please type what you want us to buy.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="buy-option-card" id="buy-option-b">
+                  <h4>Option B: Send a photo of your handwritten list</h4>
+                  <p>No need to fill the whole form. WhatsApp will open. Tap the + or paperclip, choose Camera or Gallery, take or pick your photo, and send.</p>
+                  <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                    <button type="button" id="btn-photo-wa" class="btn btn-navy">Send a photo of my list on WhatsApp</button>
+                    <input type="file" id="list-photo-share-input" accept="image/*" class="hidden">
+                    <button type="button" id="btn-photo-share" class="btn btn-outline btn-sm hidden">Pick photo &amp; share directly</button>
+                  </div>
+                </div>
+
+                <div class="buy-option-card" id="buy-option-c">
+                  <h4>Option C: Send a voice note</h4>
+                  <p>No need to fill the whole form. WhatsApp will open. Press and hold the microphone, say what you want and which store, then release to send.</p>
+                  <button type="button" id="btn-voice-wa" class="btn btn-orange">Send a voice note on WhatsApp</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 6: PAYMENT & REFUND DETAILS -->
+            <div class="form-step">
+              <div class="form-step-header">
+                <span class="step-badge">Step 6</span>
+                <h3>Payment &amp; Refund Details</h3>
+              </div>
+
+              <div class="alert-box is-info">
+                <strong>What you pay:</strong> Item cost + delivery fee (one-way only).<br>
+                <span id="my-account-display"><strong>Payment details:</strong> Coming soon. You pay when your items are delivered. I will either deliver first or share my official account number with you on WhatsApp at handoff.</span><br>
+                <em>Don't send money before confirming the price with Errand Guy if you're not sure.</em>
+              </div>
+
+              <label style="font-size:14px; font-weight:700; color:var(--navy); display:block; margin:14px 0 8px;">Item Budget Choice:</label>
+              <div class="radio-stack">
+                <label class="radio-card">
+                  <input type="radio" name="budget-type" value="confirm" checked>
+                  <span>Confirm the price with me on WhatsApp before I pay</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="budget-type" value="exact">
+                  <span>I know the exact price</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="budget-type" value="estimated">
+                  <span>I don't know the price, here is my estimated budget</span>
+                </label>
+              </div>
+
+              <div id="budget-amount-wrap" class="field hidden" style="margin-bottom:14px;">
+                <label for="budget-amount">Amount in Naira (&#8358;) *</label>
+                <input type="number" id="budget-amount" inputmode="numeric" min="0" placeholder="e.g. 15000">
+                <span id="err-budget-amount" class="field-error">Please enter your item budget amount.</span>
+              </div>
+
+              <p class="field-hint" style="margin:0 0 12px;">
+                If your items cost less than the money you send, I will refund the balance immediately. Please give your refund account details below.
+              </p>
+
+              <div class="form-grid form-grid-2">
+                <div class="field">
+                  <label for="refund-name">Account Name <span class="refund-req-star hidden">*</span></label>
+                  <input type="text" id="refund-name" placeholder="Name on your bank account">
+                  <span id="err-refund-name" class="field-error">Please enter your refund account name.</span>
+                </div>
+
+                <div class="field">
+                  <label for="refund-acct-1">Primary Refund Account Number (10 digits) <span class="refund-req-star hidden">*</span></label>
+                  <input type="text" id="refund-acct-1" inputmode="numeric" maxlength="10" placeholder="0123456789">
+                  <span id="err-refund-acct-1" class="field-error">Account number must be exactly 10 digits.</span>
+                </div>
+
+                <div class="field">
+                  <label for="refund-bank-1">Primary Bank <span class="refund-req-star hidden">*</span></label>
+                  <select id="refund-bank-1" class="bank-select"></select>
+                  <input type="text" id="refund-bank-1-other" class="hidden" placeholder="Type bank name" style="margin-top:6px;">
+                  <span id="err-refund-bank-1" class="field-error">Please choose your bank.</span>
+                </div>
+
+                <div class="field">
+                  <label for="refund-acct-2">Backup Refund Account Number (10 digits, optional)</label>
+                  <input type="text" id="refund-acct-2" inputmode="numeric" maxlength="10" placeholder="Backup 10-digit account">
+                  <span id="err-refund-acct-2" class="field-error">Backup account number must be 10 digits if entered.</span>
+                </div>
+
+                <div class="field">
+                  <label for="refund-bank-2">Backup Bank (optional)</label>
+                  <select id="refund-bank-2" class="bank-select"></select>
+                  <input type="text" id="refund-bank-2-other" class="hidden" placeholder="Type backup bank name" style="margin-top:6px;">
+                </div>
+              </div>
+
+              <p class="field-hint" style="margin-top:10px;">
+                Your account details are used only to refund your balance. They are never saved on this device.
+              </p>
+            </div>
+
+            <!-- STEP 7: SEND ORDER -->
+            <div class="form-step">
+              <div id="form-global-error" class="alert-box is-error hidden"></div>
+
+              <div class="submit-row">
+                <button type="submit" id="send-order-btn" class="btn btn-orange" style="flex:1; min-width:220px;">
+                  Send Order on WhatsApp
+                </button>
+                <button type="button" id="clear-form-btn" class="btn btn-navy">
+                  Clear
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- CONFIRMATION & LIVE COUNTDOWN -->
+          <div id="confirm-box" class="confirm-box hidden" role="status">
+            <h3 style="color:var(--blue); font-size:24px;">Order ready! Finish it in WhatsApp.</h3>
+            <p style="margin:6px 0 14px; color:var(--muted);">We will reply shortly. If WhatsApp did not open automatically, tap the button below.</p>
+            <a id="confirm-wa-retry" href="#" target="_blank" rel="noopener" class="btn btn-orange btn-sm">Open WhatsApp Message</a>
+
+            <div id="gate-photo-followup" class="alert-box is-info hidden" style="text-align:left; margin-top:16px;">
+              <strong>Gate photo:</strong> Your message is ready. Please tap the paperclip in WhatsApp and attach your gate photo.<br>
+              <button type="button" id="download-gate-btn" class="btn btn-blue btn-sm" style="margin-top:10px;">Download Marked Gate Photo</button>
+            </div>
+
+            <div id="countdown-block" class="countdown-block hidden">
+              <div class="countdown-label">Estimated Delivery Countdown</div>
+              <div id="countdown-display" class="countdown-time">00:00</div>
+              <div id="countdown-note" style="font-size:13px;">Running on your phone only.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. TWO BIG SOLID PANELS (QUICK HELP)
+         =================================================================== -->
+    <section class="section">
+      <div class="container split-panels">
+        <div class="solid-panel panel-navy">
+          <div class="panel-icon-box" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+          <h3>Don't want to type?</h3>
+          <p>Send a photo of your handwritten list directly on WhatsApp.</p>
+          <button type="button" id="panel-photo-btn" class="btn btn-white">Send a photo on WhatsApp</button>
+        </div>
+
+        <div class="solid-panel panel-orange">
+          <div class="panel-icon-box" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </div>
+          <h3>Prefer to talk?</h3>
+          <p>Send us a voice note and say what you want us to buy.</p>
+          <button type="button" id="panel-voice-btn" class="btn btn-white">Send a voice note on WhatsApp</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         8. WHERE WE DELIVER
+         =================================================================== -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title">Where <span class="accent-blue">We Deliver</span></h2>
+          <p class="subtitle">Serving homes, offices and shops across these Lagos neighborhoods.</p>
+        </div>
+
+        <div class="areas-grid">
+          <div class="area-chip-card">
+            <h3>Ejigbo</h3>
+            <p>Fast neighborhood runs, local markets, provision stores and supermarkets like Reno.</p>
+          </div>
+          <div class="area-chip-card">
+            <h3>Oshodi-Isolo</h3>
+            <p>Quick pickups from nearby plazas, pharmacies, bakeries and shops straight to your gate.</p>
+          </div>
+          <div class="area-chip-card">
+            <h3>Alimosho</h3>
+            <p>Reliable one-way errand delivery by Keke, car or dispatch bike across surrounding streets.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         9. ABOUT US
+         =================================================================== -->
+    <section id="about" class="section section-alt" style="border-top: 1px solid var(--border);">
+      <div class="container about-grid">
+        <div class="portrait-wrap">
+          <div class="portrait-offset-bg" aria-hidden="true"></div>
+          <div class="portrait-frame">
+            <img src="548243.jpg" alt="Samuel I.T., The Errand Guy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="portrait-fallback">
+              <div class="portrait-fallback-circle">I.T.</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="section-title">Meet <span class="accent-blue">The Errand Guy</span></h2>
+          <div class="about-name">Samuel I.T.</div>
+          <div class="about-role">Known as the Errand Guy, Co-Founder and Builder.</div>
+          <p>
+            I started Errand Guy to help people in Ejigbo, Oshodi-Isolo and Alimosho save time and stress by doing their everyday shopping for them. Instead of leaving your house in the sun or traffic, you can send me to your local store, market or supermarket and I will bring everything right to your gate.
+          </p>
+          <p>
+            I go from house to house to serve my neighbors directly with honest prices and clear communication. As demand grows, I plan to bring on a trusted helper so we can serve even faster.
+          </p>
+          <a href="#" id="about-wa-link" target="_blank" rel="noopener" class="btn btn-navy" style="margin-top:8px;">Chat with me on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         10. SUPPORT (OPTIONAL)
+         =================================================================== -->
+    <section id="support" class="section">
+      <div class="container">
+        <div class="support-box">
+          <h2 class="section-title" style="font-size:26px;">Support <span class="accent-blue">Errand Guy</span></h2>
+          <p style="color:var(--muted); margin:0 0 10px;">
+            Happy with the service? You can optionally support Errand Guy. This is completely voluntary and never required.
+          </p>
+          <p style="font-size:14px; color:var(--navy); font-weight:500; margin:0 0 18px;">
+            Support details will be shared on request on WhatsApp.
+          </p>
+          <a href="#" id="support-wa-link" target="_blank" rel="noopener" class="btn btn-blue">Support on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         11. CONTACT
+         =================================================================== -->
+    <section id="contact" class="section section-alt">
+      <div class="container text-center">
+        <h2 class="section-title">Need <span class="accent-blue">Help?</span></h2>
+        <p class="subtitle">Have a question before placing an errand? Message us directly on WhatsApp.</p>
+        <a href="#" id="contact-wa-link" target="_blank" rel="noopener" class="btn btn-orange">Chat on WhatsApp</a>
+        <div class="contact-meta">
+          <span><strong>Areas served:</strong> <span id="contact-areas"></span></span>
+          <span><strong>Hours:</strong> <span id="contact-hours"></span></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       12. FOOTER
+       =================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo-card">
+            <img src="548237.jpg" alt="Errand Guy Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+            <span class="brand-fallback"><span class="errand-word">ERRAND</span> <span class="guy-word">GUY</span></span>
+          </div>
+          <p style="margin:0; font-size:14px; color:#D1D8E8;">Your Go-To Delivery &amp; Errand Service</p>
+        </div>
+
+        <div>
+          <div class="footer-title">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#prices">Prices</a></li>
+            <li><a href="#order">Place Your Errand</a></li>
+            <li><a href="#about">About Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Areas Served</div>
+          <ul class="footer-links" id="footer-areas-list"></ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Use Like an App</div>
+          <p style="margin:0; font-size:14px; color:#D1D8E8;">
+            On Android Chrome: tap the three dots &rarr; "Add to Home screen". On iPhone Safari: tap Share &rarr; "Add to Home Screen".
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; Errand Guy</span>
+        <span>Ejigbo &bull; Oshodi-Isolo &bull; Alimosho, Lagos</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Leaflet 1.9.4 JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ0vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <script>
+    /* =====================================================================
+       CONFIG BLOCK — EDIT ALL YOUR BUSINESS SETTINGS HERE
+       ===================================================================== */
+    const CONFIG = {
+      // Your WhatsApp number in international format (no + or spaces)
+      WHATSAPP_NUMBER: "2349071039824",
+
+      // Delivery rates in Naira (one-way only) and average speeds in km/h
+      RATES: {
+        walking: { label: "Walking (On Foot)", base: 300, perKm: 100, speedKmh: 4 },
+        keke:    { label: "Tricycle (Keke)",   base: 500, perKm: 150, speedKmh: 18 },
+        car:     { label: "Car",               base: 500, perKm: 150, speedKmh: 20 },
+        bike:    { label: "Dispatch Bike",     base: 850, perKm: 250, speedKmh: 25 }
+      },
+
+      // Extra buffer minutes added to delivery time estimates
+      BUFFER_MINUTES: 5,
+      EXTRA_MINUTES: 0,
+
+      // Operating hours displayed in Contact section
+      OPERATING_HOURS: "Daily. Message us on WhatsApp to confirm.",
+
+      // Areas served
+      SERVICE_AREAS: ["Ejigbo", "Oshodi-Isolo", "Alimosho"],
+
+      // Default map center (Ejigbo / Oshodi-Isolo / Alimosho, Lagos)
+      MAP_CENTER: { lat: 6.56, lng: 3.30, zoom: 12 },
+
+      // Keep empty "" until your official business bank account is ready
+      MY_ACCOUNT_NUMBER: "",
+
+      // Quick-pick store suggestions (search names only, no fake coordinates)
+      QUICK_STORES: ["Reno Supermarket", "Ejigbo Market", "Jakande Gate"]
+    };
+
+    const NIGERIAN_BANKS = [
+      "Select a bank",
+      "Access Bank", "GTBank", "First Bank", "UBA", "Zenith Bank",
+      "Fidelity Bank", "Union Bank", "Sterling Bank", "Stanbic IBTC",
+      "Wema Bank", "Polaris Bank", "FCMB", "Keystone Bank",
+      "Kuda", "OPay", "PalmPay", "Moniepoint", "Other"
+    ];
+
+    /* =====================================================================
+       APPLICATION STATE
+       ===================================================================== */
+    const state = {
+      mode: "pin", // "pin" (Scenario 1) or "manual" (Scenario 2)
+      customerPin: null,
+      storePin: null,
+      distanceKm: null,
+      isEstimatedStraight: false,
+      selectedTransport: "keke",
+      gatePhotoDataUrl: null,
+      gatePhotoBlob: null,
+      countdownInterval: null
+    };
+
+    /* =====================================================================
+       SAFE STORAGE & UTILITY HELPERS
+       ===================================================================== */
+    function safeGetStorage(key) {
+      try { return window.localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function safeSetStorage(key, val) {
+      try { window.localStorage.setItem(key, val); } catch (e) {}
+    }
+    function safeRemoveStorage(key) {
+      try { window.localStorage.removeItem(key); } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatNaira(amount) {
+      return "\u20A6" + Math.ceil(amount).toLocaleString("en-NG");
+    }
+
+    function buildWaUrl(text) {
+      return "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+    }
+
+    function isValidNigerianPhone(raw) {
+      const cleaned = String(raw || "").replace(/[\s\-()]/g, "");
+      return /^(0[789][01]\d{8}|\+?234[789][01]\d{8})$/.test(cleaned);
+    }
+
+    function calcFee(transportKey, km) {
+      const r = CONFIG.RATES[transportKey];
+      return Math.ceil(r.base + r.perKm * km);
+    }
+
+    function calcMinutes(transportKey, km) {
+      const r = CONFIG.RATES[transportKey];
+      return Math.ceil((km / r.speedKmh) * 60 + CONFIG.BUFFER_MINUTES + CONFIG.EXTRA_MINUTES);
+    }
+
+    function haversineKm(lat1, lng1, lat2, lng2) {
+      const toRad = (d) => (d * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 +
+                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    /* =====================================================================
+       PWA BLOB MANIFEST & INSTALL BANNER
+       ===================================================================== */
+    function initPwa() {
+      try {
+        const iconUrl = new URL("548237.jpg", window.location.href).href;
+        const manifestObj = {
+          name: "Errand Guy",
+          short_name: "Errand Guy",
+          display: "standalone",
+          start_url: ".",
+          background_color: "#FFFFFF",
+          theme_color: "#0B1F4B",
+          icons: [
+            { src: iconUrl, sizes: "192x192", type: "image/jpeg" },
+            { src: iconUrl, sizes: "512x512", type: "image/jpeg" }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {}
+
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      if (isStandalone || safeGetStorage("eg_install_dismissed") === "1") return;
+
+      const bar = document.getElementById("install-bar");
+      const textEl = document.getElementById("install-bar-text");
+      const btn = document.getElementById("install-app-btn");
+      const closeBtn = document.getElementById("install-close-btn");
+      let deferredPrompt = null;
+
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const isAndroid = /android/i.test(navigator.userAgent);
+
+      if (isIos) {
+        textEl.textContent = "Install Errand Guy on iPhone: tap the Share button, then 'Add to Home Screen'.";
+        bar.classList.remove("hidden");
+      } else if (isAndroid) {
+        textEl.textContent = "Install Errand Guy: tap the three dots, then 'Add to Home screen' or 'Install app'.";
+        bar.classList.remove("hidden");
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        textEl.textContent = "Install Errand Guy on your phone for one-tap errands.";
+        btn.classList.remove("hidden");
+        bar.classList.remove("hidden");
+      });
+
+      btn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        bar.classList.add("hidden");
+      });
+
+      closeBtn.addEventListener("click", () => {
+        bar.classList.add("hidden");
+        safeSetStorage("eg_install_dismissed", "1");
+      });
+    }
+
+    /* =====================================================================
+       MAP MODULE (LEAFLET + OSM + PHOTON/NOMINATIM + OSRM)
+       Isolated cleanly here so it can be swapped for Google Maps later.
+       ===================================================================== */
+    const MapModule = {
+      map: null,
+      customerMarker: null,
+      storeMarker: null,
+      routeLine: null,
+      locationAsked: false,
+
+      init() {
+        if (typeof L === "undefined") {
+          this.showMapError("Map library could not load. Please check your internet connection, or use the manual address option.");
+          return;
+        }
+        try {
+          this.map = L.map("errand-map", {
+            center: [CONFIG.MAP_CENTER.lat, CONFIG.MAP_CENTER.lng],
+            zoom: CONFIG.MAP_CENTER.zoom,
+            scrollWheelZoom: false
+          });
+
+          const tiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+          });
+          tiles.on("tileerror", () => {
+            this.showMapError("Map tiles are loading slowly. You can still type your store name and address.");
+          });
+          tiles.addTo(this.map);
+
+          this.map.on("click", (e) => {
+            const { lat, lng } = e.latlng;
+            if (!state.customerPin) {
+              this.setCustomerPin(lat, lng);
+            } else {
+              this.setStorePin(lat, lng, document.getElementById("order-store-name").value.trim() || "Pinned Store", "");
+            }
+          });
+        } catch (err) {
+          this.showMapError("Could not start the map. Please use the manual address option.");
+        }
+      },
+
+      makePinIcon(colorHex) {
+        return L.divIcon({
+          className: "custom-flat-pin",
+          html: '<div style="width:22px;height:22px;border-radius:50%;background:' + colorHex + ';border:3px solid #FFFFFF;"></div>',
+          iconSize: [22, 22],
+          iconAnchor: [11, 11]
+        });
+      },
+
+      showMapError(msg) {
+        const el = document.getElementById("map-error-msg");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+      },
+
+      clearMapError() {
+        document.getElementById("map-error-msg").classList.add("hidden");
+      },
+
+      requestUserLocation(silentIfAsked) {
+        if (silentIfAsked && this.locationAsked) return;
+        this.locationAsked = true;
+
+        const msgEl = document.getElementById("location-msg");
+        msgEl.textContent = "Allow your location so we can show shops near you.";
+        msgEl.classList.remove("hidden");
+
+        if (!navigator.geolocation) {
+          msgEl.textContent = "No problem. Search your address or tap the map to drop your pin.";
+          return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude;
+            const lng = pos.coords.longitude;
+            msgEl.textContent = "Location found! You can drag the blue pin if needed.";
+            this.setCustomerPin(lat, lng);
+            if (this.map) this.map.setView([lat, lng], 15);
+          },
+          () => {
+            msgEl.textContent = "No problem. Search your address or tap the map to drop your pin.";
+          },
+          { enableHighAccuracy: true, timeout: 10000 }
+        );
+      },
+
+      setCustomerPin(lat, lng) {
+        state.customerPin = { lat, lng };
+        if (this.map) {
+          if (this.customerMarker) {
+            this.customerMarker.setLatLng([lat, lng]);
+          } else {
+            this.customerMarker = L.marker([lat, lng], {
+              draggable: true,
+              icon: this.makePinIcon("#1F4FD8")
+            }).addTo(this.map).bindPopup("Your location");
+
+            this.customerMarker.on("dragend", () => {
+              const p = this.customerMarker.getLatLng();
+              state.customerPin = { lat: p.lat, lng: p.lng };
+              this.calculateRoute();
+            });
+          }
+        }
+        this.calculateRoute();
+      },
+
+      setStorePin(lat, lng, name, address) {
+        state.storePin = { lat, lng, name: name || "Pinned Store", address: address || "" };
+        if (name && !document.getElementById("order-store-name").value.trim()) {
+          document.getElementById("order-store-name").value = name;
+        }
+        if (this.map) {
+          if (this.storeMarker) {
+            this.storeMarker.setLatLng([lat, lng]);
+          } else {
+            this.storeMarker = L.marker([lat, lng], {
+              draggable: true,
+              icon: this.makePinIcon("#F57C1F")
+            }).addTo(this.map).bindPopup("Store location");
+
+            this.storeMarker.on("dragend", () => {
+              const p = this.storeMarker.getLatLng();
+              state.storePin.lat = p.lat;
+              state.storePin.lng = p.lng;
+              this.calculateRoute();
+            });
+          }
+        }
+        this.calculateRoute();
+      },
+
+      resetPins() {
+        state.customerPin = null;
+        state.storePin = null;
+        state.distanceKm = null;
+        state.isEstimatedStraight = false;
+        if (this.map) {
+          if (this.customerMarker) { this.map.removeLayer(this.customerMarker); this.customerMarker = null; }
+          if (this.storeMarker) { this.map.removeLayer(this.storeMarker); this.storeMarker = null; }
+          if (this.routeLine) { this.map.removeLayer(this.routeLine); this.routeLine = null; }
+          this.map.setView([CONFIG.MAP_CENTER.lat, CONFIG.MAP_CENTER.lng], CONFIG.MAP_CENTER.zoom);
+        }
+        updateLiveSummary();
+        renderTransportOptions();
+      },
+
+      async calculateRoute() {
+        this.clearMapError();
+        if (!state.customerPin || !state.storePin) {
+          state.distanceKm = null;
+          if (this.routeLine && this.map) {
+            this.map.removeLayer(this.routeLine);
+            this.routeLine = null;
+          }
+          updateLiveSummary();
+          renderTransportOptions();
+          return;
+        }
+
+        const c = state.customerPin;
+        const s = state.storePin;
+
+        try {
+          const url = "https://router.project-osrm.org/route/v1/driving/" +
+            s.lng + "," + s.lat + ";" + c.lng + "," + c.lat +
+            "?overview=full&geometries=geojson";
+          const res = await fetch(url);
+          if (!res.ok) throw new Error("OSRM failed");
+          const data = await res.json();
+          if (!data.routes || !data.routes.length) throw new Error("No route");
+
+          const route = data.routes[0];
+          state.distanceKm = Math.max(0.1, Math.round((route.distance / 1000) * 10) / 10);
+          state.isEstimatedStraight = false;
+
+          if (this.map) {
+            if (this.routeLine) this.map.removeLayer(this.routeLine);
+            const coords = route.geometry.coordinates.map((pt) => [pt[1], pt[0]]);
+            this.routeLine = L.polyline(coords, { color: "#1F4FD8", weight: 5, opacity: 1 }).addTo(this.map);
+            this.map.fitBounds(this.routeLine.getBounds(), { padding: [36, 36] });
+          }
+        } catch (err) {
+          const straight = haversineKm(s.lat, s.lng, c.lat, c.lng);
+          state.distanceKm = Math.max(0.1, Math.round((straight * 1.3) * 10) / 10);
+          state.isEstimatedStraight = true;
+
+          if (this.map) {
+            if (this.routeLine) this.map.removeLayer(this.routeLine);
+            this.routeLine = L.polyline([[s.lat, s.lng], [c.lat, c.lng]], {
+              color: "#1F4FD8", weight: 4, dashArray: "8, 8"
+            }).addTo(this.map);
+            this.map.fitBounds(this.routeLine.getBounds(), { padding: [36, 36] });
+          }
+        }
+
+        updateLiveSummary();
+        renderTransportOptions();
+      },
+
+      async searchPlaces(query) {
+        const statusEl = document.getElementById("search-status");
+        const listEl = document.getElementById("search-suggestions");
+        const q = query.trim();
+        if (q.length < 2) {
+          listEl.classList.add("hidden");
+          statusEl.textContent = "";
+          return;
+        }
+
+        statusEl.textContent = "Searching nearby shops...";
+        const biasLat = state.customerPin ? state.customerPin.lat : CONFIG.MAP_CENTER.lat;
+        const biasLng = state.customerPin ? state.customerPin.lng : CONFIG.MAP_CENTER.lng;
+        let results = [];
+
+        try {
+          const pUrl = "https://photon.komoot.io/api/?q=" + encodeURIComponent(q + " Lagos Nigeria") +
+            "&lat=" + biasLat + "&lon=" + biasLng + "&limit=6";
+          const res = await fetch(pUrl);
+          if (res.ok) {
+            const data = await res.json();
+            results = (data.features || []).map((f) => {
+              const p = f.properties || {};
+              const name = p.name || p.street || q;
+              const parts = [p.street, p.district, p.city, p.state].filter(Boolean);
+              return {
+                name,
+                address: parts.join(", ") || "Lagos, Nigeria",
+                lat: f.geometry.coordinates[1],
+                lng: f.geometry.coordinates[0]
+              };
+            });
+          }
+        } catch (e) {}
+
+        if (!results.length) {
+          try {
+            const nUrl = "https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=ng&q=" +
+              encodeURIComponent(q + ", Lagos");
+            const res = await fetch(nUrl);
+            if (res.ok) {
+              const data = await res.json();
+              results = data.map((item) => ({
+                name: item.display_name.split(",")[0],
+                address: item.display_name,
+                lat: parseFloat(item.lat),
+                lng: parseFloat(item.lon)
+              }));
+            }
+          } catch (e) {}
+        }
+
+        listEl.innerHTML = "";
+        if (!results.length) {
+          listEl.classList.add("hidden");
+          statusEl.textContent = "Can't find it? Tap the map to place the store pin yourself, or switch to 'I can't find my shop' and type the address so Errand Guy will calculate it for you.";
+          return;
+        }
+
+        statusEl.textContent = "Is it one of these? Tap to select:";
+        results.forEach((place) => {
+          const distText = state.customerPin
+            ? " \u2022 " + (Math.round(haversineKm(state.customerPin.lat, state.customerPin.lng, place.lat, place.lng) * 10) / 10) + " km away"
+            : "";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "suggestion-item";
+          btn.innerHTML = '<div class="suggestion-name">' + escapeHtml(place.name) + '</div>' +
+            '<div class="suggestion-meta">' + escapeHtml(place.address) + escapeHtml(distText) + '</div>';
+          btn.addEventListener("click", () => {
+            document.getElementById("store-search-input").value = place.name;
+            document.getElementById("order-store-name").value = place.name;
+            document.getElementById("manual-store-name").value = place.name;
+            document.getElementById("manual-store-address").value = place.address;
+            listEl.classList.add("hidden");
+            statusEl.textContent = "Selected: " + place.name;
+            MapModule.setStorePin(place.lat, place.lng, place.name, place.address);
+            if (MapModule.map && !state.customerPin) {
+              MapModule.map.setView([place.lat, place.lng], 15);
+            }
+          });
+          listEl.appendChild(btn);
+        });
+        listEl.classList.remove("hidden");
+      }
+    };
+
+    /* =====================================================================
+       LIVE SUMMARY TIMELINE & TRANSPORT OPTIONS
+       ===================================================================== */
+    function renderTransportOptions() {
+      const grid = document.getElementById("transport-grid");
+      const waitMsg = document.getElementById("transport-wait-msg");
+      const s2Msg = document.getElementById("transport-scenario2-msg");
+      const priceNote = document.getElementById("pin-price-note");
+
+      const hasCalc = state.distanceKm !== null;
+      const isManualNoPin = state.mode === "manual" && !state.storePin;
+
+      s2Msg.classList.toggle("hidden", !isManualNoPin);
+      waitMsg.classList.toggle("hidden", hasCalc || isManualNoPin);
+      priceNote.classList.toggle("hidden", !hasCalc);
+
+      grid.innerHTML = "";
+      Object.keys(CONFIG.RATES).forEach((key) => {
+        const r = CONFIG.RATES[key];
+        const isSelected = state.selectedTransport === key;
+        const priceStr = hasCalc ? formatNaira(calcFee(key, state.distanceKm)) : formatNaira(r.base) + "+";
+        const etaStr = hasCalc ? "about " + calcMinutes(key, state.distanceKm) + " minutes" : "\u20A6" + r.perKm + "/km";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "transport-option" + (isSelected ? " selected" : "");
+        btn.innerHTML =
+          '<div style="display:flex;align-items:center;gap:12px;">' +
+            '<span class="transport-check">' + (isSelected ? "&#10003;" : "") + '</span>' +
+            '<div>' +
+              '<div class="transport-name">' + escapeHtml(r.label) + '</div>' +
+              '<div class="transport-eta">' + escapeHtml(etaStr) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="transport-price">' + escapeHtml(priceStr) + '</div>';
+
+        btn.addEventListener("click", () => {
+          state.selectedTransport = key;
+          renderTransportOptions();
+          updateLiveSummary();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateLiveSummary() {
+      const hasCustomer = !!state.customerPin;
+      const manualName = document.getElementById("manual-store-name").value.trim();
+      const orderStore = document.getElementById("order-store-name").value.trim();
+      const hasStore = !!state.storePin || (state.mode === "manual" && manualName.length > 0);
+      const hasDist = state.distanceKm !== null;
+      const isManualNoPin = state.mode === "manual" && !state.storePin;
+
+      const distEl = document.getElementById("sum-distance");
+      const feeEl = document.getElementById("sum-fee");
+      const etaEl = document.getElementById("sum-eta");
+
+      if (hasDist) {
+        distEl.textContent = state.distanceKm.toFixed(1) + " km" + (state.isEstimatedStraight ? " (est.)" : "");
+        feeEl.textContent = formatNaira(calcFee(state.selectedTransport, state.distanceKm));
+        etaEl.textContent = "about " + calcMinutes(state.selectedTransport, state.distanceKm) + " min";
+      } else if (isManualNoPin) {
+        distEl.textContent = "TBD";
+        feeEl.textContent = "On WhatsApp";
+        etaEl.textContent = "TBD";
+      } else {
+        distEl.textContent = "\u2014";
+        feeEl.textContent = "\u2014";
+        etaEl.textContent = "\u2014";
+      }
+
+      const setTl = (id, done, detail) => {
+        const el = document.getElementById(id);
+        el.classList.toggle("done", done);
+        document.getElementById(id + "-detail").textContent = detail;
+      };
+
+      setTl("tl-location", hasCustomer, hasCustomer ? "Customer pin placed on map" : "Waiting for your location pin");
+      setTl("tl-store", hasStore, hasStore ? (state.storePin ? state.storePin.name : manualName) : "Search a shop or type its address");
+      setTl("tl-distance", hasDist, hasDist ? state.distanceKm.toFixed(1) + " km one-way" : (isManualNoPin ? "To be calculated by Errand Guy" : "Pin both spots to see kilometers"));
+      setTl("tl-fee", hasDist, hasDist ? CONFIG.RATES[state.selectedTransport].label + " \u2022 " + formatNaira(calcFee(state.selectedTransport, state.distanceKm)) : (isManualNoPin ? "Errand Guy will send your total on WhatsApp" : "Choose Walking, Keke, Car or Bike"));
+
+      const ready = (hasDist || isManualNoPin) && (orderStore.length > 0 || manualName.length > 0);
+      setTl("tl-ready", ready, ready ? "Everything looks good — tap Send Order on WhatsApp" : "Complete your details and tap Send");
+    }
+
+    /* =====================================================================
+       GATE PHOTO CANVAS (DRAW ORANGE CIRCLE, UNDO, CLEAR, EXPORT <= 1200px)
+       ===================================================================== */
+    function initGateCanvas() {
+      const input = document.getElementById("gate-photo-input");
+      const trigger = document.getElementById("gate-photo-trigger");
+      const box = document.getElementById("gate-canvas-box");
+      const canvas = document.getElementById("gate-canvas");
+      const ctx = canvas.getContext("2d");
+
+      let baseImg = null;
+      let strokes = [];
+      let currentStroke = null;
+      let drawing = false;
+
+      trigger.addEventListener("click", () => input.click());
+
+      input.addEventListener("change", () => {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 1200;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            baseImg = img;
+            strokes = [];
+            redraw();
+            box.classList.remove("hidden");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: ((clientX - rect.left) / rect.width) * canvas.width,
+          y: ((clientY - rect.top) / rect.height) * canvas.height
+        };
+      }
+
+      function redraw() {
+        if (!baseImg) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(baseImg, 0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = "#F57C1F";
+        ctx.lineWidth = Math.max(6, Math.round(canvas.width / 110));
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        strokes.forEach((s) => {
+          if (s.length < 2) return;
+          ctx.beginPath();
+          ctx.moveTo(s[0].x, s[0].y);
+          for (let i = 1; i < s.length; i++) ctx.lineTo(s[i].x, s[i].y);
+          ctx.stroke();
+        });
+        exportCanvas();
+      }
+
+      function exportCanvas() {
+        state.gatePhotoDataUrl = canvas.toDataURL("image/jpeg", 0.82);
+        canvas.toBlob((blob) => { state.gatePhotoBlob = blob; }, "image/jpeg", 0.82);
+      }
+
+      const startDraw = (e) => {
+        if (!baseImg) return;
+        e.preventDefault();
+        drawing = true;
+        currentStroke = [getPos(e)];
+        strokes.push(currentStroke);
+      };
+      const moveDraw = (e) => {
+        if (!drawing) return;
+        e.preventDefault();
+        currentStroke.push(getPos(e));
+        redraw();
+      };
+      const endDraw = () => {
+        if (!drawing) return;
+        drawing = false;
+        currentStroke = null;
+        exportCanvas();
+      };
+
+      canvas.addEventListener("mousedown", startDraw);
+      canvas.addEventListener("mousemove", moveDraw);
+      window.addEventListener("mouseup", endDraw);
+      canvas.addEventListener("touchstart", startDraw, { passive: false });
+      canvas.addEventListener("touchmove", moveDraw, { passive: false });
+      window.addEventListener("touchend", endDraw);
+
+      document.getElementById("canvas-undo-btn").addEventListener("click", () => {
+        strokes.pop();
+        redraw();
+      });
+      document.getElementById("canvas-clear-btn").addEventListener("click", () => {
+        strokes = [];
+        redraw();
+      });
+      document.getElementById("canvas-remove-btn").addEventListener("click", () => {
+        baseImg = null;
+        strokes = [];
+        state.gatePhotoDataUrl = null;
+        state.gatePhotoBlob = null;
+        input.value = "";
+        box.classList.add("hidden");
+      });
+    }
+
+    /* =====================================================================
+       OPTIONS B & C: PHOTO / VOICE NOTE DIRECT WHATSAPP HELPERS
+       ===================================================================== */
+    function buildQuickActionMessage(type) {
+      const name = document.getElementById("cust-name").value.trim();
+      let msg = "Hello Errand Guy";
+      if (name) msg += ", I'm " + name;
+      msg += (type === "photo")
+        ? ". I'm sending a photo of what I want you to buy."
+        : ". I'm sending a voice note of what I want you to buy.";
+
+      if (state.distanceKm !== null) {
+        const fee = formatNaira(calcFee(state.selectedTransport, state.distanceKm));
+        msg += "\nDistance: " + state.distanceKm.toFixed(1) + " km" +
+               "\nTransport: " + CONFIG.RATES[state.selectedTransport].label +
+               "\nEstimated Delivery Fee: " + fee;
+      }
+      return msg;
+    }
+
+    function openQuickWhatsApp(type) {
+      window.open(buildWaUrl(buildQuickActionMessage(type)), "_blank", "noopener");
+    }
+
+    /* =====================================================================
+       LIVE COUNTDOWN TIMER (CLIENT-SIDE ONLY, PERSISTED VIA TIMESTAMP)
+       ===================================================================== */
+    function startCountdown(minutes) {
+      const endTs = Date.now() + minutes * 60 * 1000;
+      safeSetStorage("eg_countdown_end", String(endTs));
+      runCountdownLoop(endTs);
+    }
+
+    function runCountdownLoop(endTs) {
+      const block = document.getElementById("countdown-block");
+      const display = document.getElementById("countdown-display");
+      const note = document.getElementById("countdown-note");
+      block.classList.remove("hidden");
+
+      if (state.countdownInterval) clearInterval(state.countdownInterval);
+
+      const tick = () => {
+        const diff = Math.max(0, Math.floor((endTs - Date.now()) / 1000));
+        const mins = Math.floor(diff / 60);
+        const secs = diff % 60;
+        display.textContent = String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+        if (diff <= 0) {
+          clearInterval(state.countdownInterval);
+          note.textContent = "We should be at your door. Chat with us on WhatsApp if you're waiting.";
+          safeRemoveStorage("eg_countdown_end");
+        }
+      };
+      tick();
+      state.countdownInterval = setInterval(tick, 1000);
+    }
+
+    /* =====================================================================
+       ORDER FORM VALIDATION & SUBMISSION (OPTION A)
+       ===================================================================== */
+    function setFieldError(id, show) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("visible", show);
+    }
+
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      const globalErr = document.getElementById("form-global-error");
+      globalErr.classList.add("hidden");
+
+      const name = document.getElementById("cust-name").value.trim();
+      const phone = document.getElementById("cust-phone").value.trim();
+      const sameWa = document.getElementById("same-wa-check").checked;
+      const wa = sameWa ? phone : document.getElementById("cust-wa").value.trim();
+
+      const street = document.getElementById("addr-street").value.trim();
+      const landmark = document.getElementById("addr-landmark").value.trim();
+      const areaSel = document.getElementById("addr-area").value;
+      const areaOther = document.getElementById("addr-area-other").value.trim();
+      const area = areaSel === "Other" ? areaOther : areaSel;
+
+      const storeName = document.getElementById("order-store-name").value.trim() ||
+                        document.getElementById("manual-store-name").value.trim();
+      const manualStoreAddr = document.getElementById("manual-store-address").value.trim();
+      const shoppingList = document.getElementById("order-list").value.trim();
+
+      const budgetType = document.querySelector('input[name="budget-type"]:checked').value;
+      const budgetAmount = document.getElementById("budget-amount").value.trim();
+
+      const refName = document.getElementById("refund-name").value.trim();
+      const refAcct1 = document.getElementById("refund-acct-1").value.trim();
+      const refBank1Sel = document.getElementById("refund-bank-1").value;
+      const refBank1 = refBank1Sel === "Other" ? document.getElementById("refund-bank-1-other").value.trim() : refBank1Sel;
+
+      const refAcct2 = document.getElementById("refund-acct-2").value.trim();
+      const refBank2Sel = document.getElementById("refund-bank-2").value;
+      const refBank2 = refBank2Sel === "Other" ? document.getElementById("refund-bank-2-other").value.trim() : refBank2Sel;
+
+      let ok = true;
+      setFieldError("err-cust-name", !name); if (!name) ok = false;
+      setFieldError("err-cust-phone", !isValidNigerianPhone(phone)); if (!isValidNigerianPhone(phone)) ok = false;
+      setFieldError("err-cust-wa", !isValidNigerianPhone(wa)); if (!isValidNigerianPhone(wa)) ok = false;
+      setFieldError("err-addr-street", !street); if (!street) ok = false;
+      setFieldError("err-addr-landmark", !landmark); if (!landmark) ok = false;
+      setFieldError("err-addr-area-other", areaSel === "Other" && !areaOther); if (areaSel === "Other" && !areaOther) ok = false;
+      setFieldError("err-order-store-name", !storeName); if (!storeName) ok = false;
+      setFieldError("err-order-list", !shoppingList); if (!shoppingList) ok = false;
+
+      const needsBudget = budgetType === "exact" || budgetType === "estimated";
+      setFieldError("err-budget-amount", needsBudget && (!budgetAmount || Number(budgetAmount) <= 0));
+      if (needsBudget && (!budgetAmount || Number(budgetAmount) <= 0)) ok = false;
+
+      setFieldError("err-refund-name", needsBudget && !refName);
+      if (needsBudget && !refName) ok = false;
+
+      const acct1Bad = (needsBudget && !/^\d{10}$/.test(refAcct1)) || (refAcct1 && !/^\d{10}$/.test(refAcct1));
+      setFieldError("err-refund-acct-1", acct1Bad);
+      if (acct1Bad) ok = false;
+
+      const bank1Bad = needsBudget && (!refBank1 || refBank1 === "Select a bank");
+      setFieldError("err-refund-bank-1", bank1Bad);
+      if (bank1Bad) ok = false;
+
+      const acct2Bad = refAcct2 && !/^\d{10}$/.test(refAcct2);
+      setFieldError("err-refund-acct-2", acct2Bad);
+      if (acct2Bad) ok = false;
+
+      if (!ok) {
+        globalErr.textContent = "Please fix the highlighted fields above before sending your order.";
+        globalErr.classList.remove("hidden");
+        globalErr.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      // Save customer details only (NEVER save bank account numbers)
+      safeSetStorage("eg_customer", JSON.stringify({ name, phone, wa, sameWa }));
+
+      const hasCalc = state.distanceKm !== null;
+      const transportLabel = CONFIG.RATES[state.selectedTransport].label;
+      const lines = [
+        "*NEW ERRAND GUY ORDER*",
+        "Date & Time: " + new Date().toLocaleString("en-NG"),
+        "",
+        "*Customer:* " + name,
+        "Phone: " + phone,
+        "WhatsApp: " + wa,
+        "",
+        "*Store:* " + storeName
+      ];
+      if (manualStoreAddr) lines.push("Store Address: " + manualStoreAddr);
+      lines.push("", "*Shopping List:*", shoppingList, "");
+      lines.push("*Delivery Address:* " + street);
+      lines.push("Nearest Bus Stop / Landmark: " + landmark);
+      lines.push("Area: " + area);
+      lines.push("Gate Photo: " + (state.gatePhotoDataUrl ? "Yes (I will attach it in WhatsApp)" : "None"));
+      lines.push("");
+
+      if (hasCalc) {
+        const fee = formatNaira(calcFee(state.selectedTransport, state.distanceKm));
+        const mins = calcMinutes(state.selectedTransport, state.distanceKm);
+        lines.push("*Distance (One-way):* " + state.distanceKm.toFixed(1) + " km" + (state.isEstimatedStraight ? " (estimated)" : ""));
+        lines.push("*Transport:* " + transportLabel);
+        lines.push("*Delivery Fee:* " + fee);
+        lines.push("*Estimated Time:* about " + mins + " minutes");
+      } else {
+        lines.push("*Distance & Fee:* To be calculated by Errand Guy");
+        lines.push("*Preferred Transport:* " + transportLabel);
+      }
+
+      lines.push("");
+      if (budgetType === "confirm") {
+        lines.push("*Item Budget:* Confirm price with me on WhatsApp before I pay");
+      } else if (budgetType === "exact") {
+        lines.push("*Item Budget:* Exact price \u2014 " + formatNaira(Number(budgetAmount)));
+      } else {
+        lines.push("*Item Budget:* Estimated budget \u2014 " + formatNaira(Number(budgetAmount)));
+      }
+
+      if (refName || refAcct1) {
+        lines.push("*Refund Account (Primary):* " + refName + " | " + refAcct1 + " | " + refBank1);
+      }
+      if (refAcct2) {
+        lines.push("*Refund Account (Backup):* " + refAcct2 + " | " + (refBank2 !== "Select a bank" ? refBank2 : ""));
+      }
+
+      if (state.storePin) {
+        lines.push("", "Store Pin: https://www.openstreetmap.org/?mlat=" + state.storePin.lat.toFixed(6) + "&mlon=" + state.storePin.lng.toFixed(6) + "#map=17/" + state.storePin.lat.toFixed(6) + "/" + state.storePin.lng.toFixed(6));
+      }
+      if (state.customerPin) {
+        lines.push("Customer Pin: https://www.openstreetmap.org/?mlat=" + state.customerPin.lat.toFixed(6) + "&mlon=" + state.customerPin.lng.toFixed(6) + "#map=17/" + state.customerPin.lat.toFixed(6) + "/" + state.customerPin.lng.toFixed(6));
+      }
+
+      const messageText = lines.join("\n");
+      const waUrl = buildWaUrl(messageText);
+
+      const confirmBox = document.getElementById("confirm-box");
+      document.getElementById("confirm-wa-retry").href = waUrl;
+      confirmBox.classList.remove("hidden");
+
+      const gateFollowup = document.getElementById("gate-photo-followup");
+      gateFollowup.classList.toggle("hidden", !state.gatePhotoDataUrl);
+
+      if (hasCalc) {
+        startCountdown(calcMinutes(state.selectedTransport, state.distanceKm));
+      } else {
+        document.getElementById("countdown-block").classList.add("hidden");
+      }
+
+      if (state.gatePhotoBlob && navigator.canShare) {
+        const file = new File([state.gatePhotoBlob], "errand-guy-gate.jpg", { type: "image/jpeg" });
+        if (navigator.canShare({ files: [file] })) {
+          navigator.share({ text: messageText, files: [file] }).catch(() => {
+            window.open(waUrl, "_blank", "noopener");
+          });
+          confirmBox.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+      }
+
+      window.open(waUrl, "_blank", "noopener");
+      confirmBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    /* =====================================================================
+       BOOT EVERYTHING ON DOM READY
+       ===================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      initPwa();
+      MapModule.init();
+      initGateCanvas();
+
+      // Dynamic WhatsApp links & CONFIG details
+      document.getElementById("hero-wa-link").href = buildWaUrl("Hello Errand Guy, I'd like to place an errand.");
+      document.getElementById("about-wa-link").href = buildWaUrl("Hello Samuel, I saw your Errand Guy website.");
+      document.getElementById("support-wa-link").href = buildWaUrl("Hello Errand Guy, I'd like to support your hustle.");
+      document.getElementById("contact-wa-link").href = buildWaUrl("Hello Errand Guy, I need help with an errand.");
+
+      document.getElementById("contact-areas").textContent = CONFIG.SERVICE_AREAS.join(", ");
+      document.getElementById("contact-hours").textContent = CONFIG.OPERATING_HOURS;
+      const footerAreas = document.getElementById("footer-areas-list");
+      CONFIG.SERVICE_AREAS.forEach((a) => {
+        const li = document.createElement("li");
+        li.textContent = a;
+        footerAreas.appendChild(li);
+      });
+
+      if (CONFIG.MY_ACCOUNT_NUMBER) {
+        document.getElementById("my-account-display").textContent = "Official Payment Account: " + CONFIG.MY_ACCOUNT_NUMBER;
+      }
+
+      // Mobile navigation drawer
+      const menuBtn = document.getElementById("menu-toggle");
+      const navMob = document.getElementById("nav-mobile");
+      menuBtn.addEventListener("click", () => {
+        const open = navMob.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(open));
+      });
+      navMob.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => navMob.classList.remove("open")));
+
+      // Populate Nigerian banks
+      document.querySelectorAll(".bank-select").forEach((sel) => {
+        NIGERIAN_BANKS.forEach((b) => {
+          const opt = document.createElement("option");
+          opt.value = b;
+          opt.textContent = b;
+          sel.appendChild(opt);
+        });
+      });
+
+      document.getElementById("refund-bank-1").addEventListener("change", (e) => {
+        document.getElementById("refund-bank-1-other").classList.toggle("hidden", e.target.value !== "Other");
+      });
+      document.getElementById("refund-bank-2").addEventListener("change", (e) => {
+        document.getElementById("refund-bank-2-other").classList.toggle("hidden", e.target.value !== "Other");
+      });
+
+      document.getElementById("addr-area").addEventListener("change", (e) => {
+        document.getElementById("addr-area-other-wrap").classList.toggle("hidden", e.target.value !== "Other");
+      });
+
+      document.querySelectorAll('input[name="budget-type"]').forEach((r) => {
+        r.addEventListener("change", () => {
+          const needs = r.value === "exact" || r.value === "estimated";
+          document.getElementById("budget-amount-wrap").classList.toggle("hidden", !needs);
+          document.querySelectorAll(".refund-req-star").forEach((s) => s.classList.toggle("hidden", !needs));
+        });
+      });
+
+      // Same WhatsApp checkbox
+      const phoneInput = document.getElementById("cust-phone");
+      const waInput = document.getElementById("cust-wa");
+      const sameCheck = document.getElementById("same-wa-check");
+      const syncWa = () => {
+        if (sameCheck.checked) {
+          waInput.value = phoneInput.value;
+          waInput.disabled = true;
+        } else {
+          waInput.disabled = false;
+        }
+      };
+      phoneInput.addEventListener("input", syncWa);
+      sameCheck.addEventListener("change", syncWa);
+
+      // Load saved customer details
+      try {
+        const saved = JSON.parse(safeGetStorage("eg_customer") || "null");
+        if (saved) {
+          document.getElementById("cust-name").value = saved.name || "";
+          phoneInput.value = saved.phone || "";
+          sameCheck.checked = saved.sameWa !== false;
+          waInput.value = saved.wa || saved.phone || "";
+          syncWa();
+        }
+      } catch (e) {}
+
+      document.getElementById("clear-saved-details").addEventListener("click", () => {
+        safeRemoveStorage("eg_customer");
+        document.getElementById("cust-name").value = "";
+        phoneInput.value = "";
+        waInput.value = "";
+        sameCheck.checked = true;
+        syncWa();
+      });
+
+      // Quick store chips
+      const chipWrap = document.getElementById("quick-store-chips");
+      CONFIG.QUICK_STORES.forEach((store) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quick-chip-btn";
+        btn.textContent = store;
+        btn.addEventListener("click", () => {
+          document.getElementById("store-search-input").value = store;
+          MapModule.requestUserLocation(true);
+          MapModule.searchPlaces(store);
+        });
+        chipWrap.appendChild(btn);
+      });
+
+      // Hero search bar -> scroll to Order, ask location, search store
+      document.getElementById("hero-search-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = document.getElementById("hero-store-input").value.trim();
+        document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+        MapModule.requestUserLocation(false);
+        if (q) {
+          document.getElementById("store-search-input").value = q;
+          MapModule.searchPlaces(q);
+        }
+      });
+
+      // Scenario 1 / Scenario 2 switch
+      const pinBtn = document.getElementById("mode-pin-btn");
+      const manualBtn = document.getElementById("mode-manual-btn");
+      pinBtn.addEventListener("click", () => {
+        state.mode = "pin";
+        pinBtn.classList.add("active");
+        manualBtn.classList.remove("active");
+        document.getElementById("scenario-1-box").classList.remove("hidden");
+        document.getElementById("scenario-2-box").classList.add("hidden");
+        updateLiveSummary();
+        renderTransportOptions();
+      });
+      manualBtn.addEventListener("click", () => {
+        state.mode = "manual";
+        manualBtn.classList.add("active");
+        pinBtn.classList.remove("active");
+        document.getElementById("scenario-1-box").classList.add("hidden");
+        document.getElementById("scenario-2-box").classList.remove("hidden");
+        updateLiveSummary();
+        renderTransportOptions();
+      });
+
+      // Store search with debounce
+      let searchTimer = null;
+      const storeSearchInput = document.getElementById("store-search-input");
+      storeSearchInput.addEventListener("focus", () => MapModule.requestUserLocation(true));
+      storeSearchInput.addEventListener("input", () => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => MapModule.searchPlaces(storeSearchInput.value), 550);
+      });
+
+      document.getElementById("use-location-btn").addEventListener("click", () => MapModule.requestUserLocation(false));
+      document.getElementById("use-location-btn-2").addEventListener("click", () => MapModule.requestUserLocation(false));
+      document.getElementById("reset-pins-btn").addEventListener("click", () => MapModule.resetPins());
+
+      document.getElementById("manual-store-name").addEventListener("input", (e) => {
+        document.getElementById("order-store-name").value = e.target.value;
+        updateLiveSummary();
+      });
+      document.getElementById("order-store-name").addEventListener("input", updateLiveSummary);
+
+      // Option B & C + Two Solid Panels
+      document.getElementById("btn-photo-wa").addEventListener("click", () => openQuickWhatsApp("photo"));
+      document.getElementById("panel-photo-btn").addEventListener("click", () => openQuickWhatsApp("photo"));
+      document.getElementById("btn-voice-wa").addEventListener("click", () => openQuickWhatsApp("voice"));
+      document.getElementById("panel-voice-btn").addEventListener("click", () => openQuickWhatsApp("voice"));
+
+      if (navigator.canShare) {
+        const shareBtn = document.getElementById("btn-photo-share");
+        const shareInput = document.getElementById("list-photo-share-input");
+        shareBtn.classList.remove("hidden");
+        shareBtn.addEventListener("click", () => shareInput.click());
+        shareInput.addEventListener("change", () => {
+          const file = shareInput.files && shareInput.files[0];
+          if (file && navigator.canShare({ files: [file] })) {
+            navigator.share({ text: buildQuickActionMessage("photo"), files: [file] }).catch(() => openQuickWhatsApp("photo"));
+          } else {
+            openQuickWhatsApp("photo");
+          }
+        });
+      }
+
+      document.getElementById("download-gate-btn").addEventListener("click", () => {
+        if (!state.gatePhotoDataUrl) return;
+        const a = document.createElement("a");
+        a.href = state.gatePhotoDataUrl;
+        a.download = "errand-guy-gate.jpg";
+        a.click();
+      });
+
+      // Form submit & Clear button
+      document.getElementById("order-form").addEventListener("submit", handleOrderSubmit);
+      document.getElementById("clear-form-btn").addEventListener("click", () => {
+        document.getElementById("order-form").reset();
+        MapModule.resetPins();
+        document.getElementById("confirm-box").classList.add("hidden");
+        document.getElementById("form-global-error").classList.add("hidden");
+        document.getElementById("gate-canvas-box").classList.add("hidden");
+        state.gatePhotoDataUrl = null;
+        state.gatePhotoBlob = null;
+        syncWa();
+        updateLiveSummary();
+        renderTransportOptions();
+      });
+
+      // Restore active countdown if refreshed
+      const savedEnd = Number(safeGetStorage("eg_countdown_end") || "0");
+      if (savedEnd > Date.now()) {
+        document.getElementById("confirm-box").classList.remove("hidden");
+        runCountdownLoop(savedEnd);
+      }
+
+      renderTransportOptions();
+      updateLiveSummary();
+    });
+  </script>
+</body>
+</html>
